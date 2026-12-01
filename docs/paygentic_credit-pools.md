@@ -4,7 +4,7 @@ A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated
 
 ### Synopsis
 
-A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. The balance itself lives on grants, not on the pool; the pool survives subscription changes. There is one pool per `(customer, pricingUnit)`.
+A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. Credits are added by grants. The pool survives subscription changes, and there is one pool per `(customer, pricingUnit)`. Read what the customer can spend from `balance` on `GET /v0/creditPools/{id}`.
 
 ```
 paygentic credit-pools [flags]

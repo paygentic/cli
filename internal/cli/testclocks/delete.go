@@ -24,7 +24,7 @@ func initDeleteCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "delete",
 		Short:   "Delete",
-		Long:    "Soft deletes a test clock. The clock will be marked as deleted but not removed from the database.",
+		Long:    "Soft deletes a test clock. The clock will be marked as deleted but not removed from the database. Customers that carry the clock are detached from it.",
 		Example: "  paygentic test-clocks delete --id <id>",
 		RunE:    runDeleteCmd,
 	}

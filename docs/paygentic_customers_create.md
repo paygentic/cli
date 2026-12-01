@@ -19,14 +19,16 @@ paygentic customers create [flags]
 ### Options
 
 ```
-      --body string           Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-      --consumer consumerId   Fields to create a new consumer. Will use an existing consumer if one exists with the same email address. Required if consumerId is not provided. Address with complete tax information (country, state, zipCode) is required for tax calculation when using Paygentic Tax.
-      --consumer-id string    Unique identifier for an organization
-  -e, --external-id string    Merchant-defined identifier for this customer in their own system.
-  -h, --help                  help for create
-  -m, --merchant-id string    Unique identifier for an organization [required]
-      --tax-id string         Optional business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Supplying this value enables inter-company tax handling and exemption from standard tax collection.
-      --tax-rates string      An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
+      --body string                         Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --consumer consumerId                 Fields to create a new consumer. Will use an existing consumer if one exists with the same email address. Required if consumerId is not provided. Address with complete tax information (country, state, zipCode) is required for tax calculation when using Paygentic Tax.
+      --consumer-id string                  Unique identifier for an organization
+  -e, --external-id string                  Merchant-defined identifier for this customer in their own system.
+  -h, --help                                help for create
+  -m, --merchant-id string                  Unique identifier for an organization [required]
+  -p, --payment-term-days paymentTermDays   Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own paymentTermDays. Without it both take the merchant's `defaultPaymentTermDays`.
+      --tax-id string                       Optional business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Supplying this value enables inter-company tax handling and exemption from standard tax collection.
+      --tax-rates string                    An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
+      --test-clock-id string                A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production.
 ```
 
 ### Options inherited from parent commands

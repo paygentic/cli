@@ -53,6 +53,7 @@ const (
 	DeleteCustomerTypeDisputes              DeleteCustomerType = "disputes"
 	DeleteCustomerTypeEntitlements          DeleteCustomerType = "entitlements"
 	DeleteCustomerTypeSubscriptionProposals DeleteCustomerType = "subscriptionProposals"
+	DeleteCustomerTypeContracts             DeleteCustomerType = "contracts"
 )
 
 func (e DeleteCustomerType) ToPointer() *DeleteCustomerType {
@@ -63,7 +64,7 @@ func (e DeleteCustomerType) ToPointer() *DeleteCustomerType {
 func (e *DeleteCustomerType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "subscriptions", "invoices", "disputes", "entitlements", "subscriptionProposals":
+		case "subscriptions", "invoices", "disputes", "entitlements", "subscriptionProposals", "contracts":
 			return true
 		}
 	}

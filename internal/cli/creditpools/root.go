@@ -12,7 +12,7 @@ func InitCreditPoolsRoot(parent *cobra.Command) error {
 	var CreditPoolsCmd = &cobra.Command{
 		Use:   "credit-pools",
 		Short: "A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down",
-		Long:  "A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. The balance itself lives on grants, not on the pool; the pool survives subscription changes. There is one pool per `(customer, pricingUnit)`.",
+		Long:  "A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. Credits are added by grants. The pool survives subscription changes, and there is one pool per `(customer, pricingUnit)`. Read what the customer can spend from `balance` on `GET /v0/creditPools/{id}`.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if usage.UsageRequested(cmd) {
 				return usage.EmitSchema(cmd, cmd.OutOrStdout())

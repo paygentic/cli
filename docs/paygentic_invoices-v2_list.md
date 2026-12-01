@@ -23,7 +23,7 @@ paygentic invoices-v2 list [flags]
   -h, --help                     help for list
   -l, --limit int                Maximum number of invoices to return (default 10)
   -m, --merchant-id string       Filter invoices by merchant ID
-  -n, --next-action-at string    Filter for invoices ready for processing (platform only) (options: ready)
+  -n, --next-action-at string    Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet. (options: ready)
       --offset int               Number of invoices to skip for pagination
       --status string            Filter invoices by status (options: ACTIVE, CLOSING, CLOSED, CALCULATING, DRAFT, ISSUED, PAYMENT_FAILED, PAID, CANCELLED, WRITTEN_OFF, FAILED)
       --subscription-id string   Filter invoices by subscription ID

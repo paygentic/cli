@@ -8,6 +8,7 @@ import (
 	"github.com/paygentic/cli/internal/cli/approvals"
 	"github.com/paygentic/cli/internal/cli/billablemetrics"
 	"github.com/paygentic/cli/internal/cli/billingschedules"
+	"github.com/paygentic/cli/internal/cli/contracts"
 	"github.com/paygentic/cli/internal/cli/costs"
 	"github.com/paygentic/cli/internal/cli/creditpools"
 	"github.com/paygentic/cli/internal/cli/customers"
@@ -32,7 +33,6 @@ import (
 	"github.com/paygentic/cli/internal/cli/revenue"
 	"github.com/paygentic/cli/internal/cli/salesforce"
 	"github.com/paygentic/cli/internal/cli/sources"
-	"github.com/paygentic/cli/internal/cli/subscriptionproposals"
 	"github.com/paygentic/cli/internal/cli/subscriptions"
 	"github.com/paygentic/cli/internal/cli/testclocks"
 	"github.com/paygentic/cli/internal/cli/users"
@@ -117,8 +117,8 @@ func NewRootCommand() (*cobra.Command, error) {
 	if err := subscriptions.InitSubscriptionsRoot(rootCmd); err != nil {
 		return nil, fmt.Errorf("init subscriptions: %w", err)
 	}
-	if err := subscriptionproposals.InitSubscriptionProposalsRoot(rootCmd); err != nil {
-		return nil, fmt.Errorf("init subscription-proposals: %w", err)
+	if err := contracts.InitContractsRoot(rootCmd); err != nil {
+		return nil, fmt.Errorf("init contracts: %w", err)
 	}
 	if err := users.InitUsersRoot(rootCmd); err != nil {
 		return nil, fmt.Errorf("init users: %w", err)

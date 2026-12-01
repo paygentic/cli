@@ -39,6 +39,7 @@ paygentic [flags]
 * [paygentic billable-metrics](paygentic_billable-metrics.md)	 - Operations for billable-metrics
 * [paygentic billing-schedules](paygentic_billing-schedules.md)	 - Owner-polymorphic billing schedules with intervals and staged invoice projections
 * [paygentic configure](paygentic_configure.md)	 - Configure authentication credentials and preferences
+* [paygentic contracts](paygentic_contracts.md)	 - A `Contract` is a set of priced lines with a fixed term, owned by one customer and billed in one currency
 * [paygentic costs](paygentic_costs.md)	 - A Cost represents the operational or infrastructure expense of serving customers for a given product
 * [paygentic credit-pools](paygentic_credit-pools.md)	 - A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down
 * [paygentic customers](paygentic_customers.md)	 - A `Customer` is an entity connected to a `Merchant` via a `Subscription`
@@ -64,7 +65,6 @@ paygentic [flags]
 * [paygentic revenue](paygentic_revenue.md)	 - Revenue data from invoices and payments
 * [paygentic salesforce](paygentic_salesforce.md)	 - Operations for salesforce
 * [paygentic sources](paygentic_sources.md)	 - A `Source` is an external data provider capable of automatically creating usage events
-* [paygentic subscription-proposals](paygentic_subscription-proposals.md)	 - A `SubscriptionProposal` holds the values of a subscription until a person on your team approves or rejects it
 * [paygentic subscriptions](paygentic_subscriptions.md)	 - A `Subscription` is a customer's commitment to purchase a `Product` following the terms of a `Plan` and its linked `Prices`
 * [paygentic test-clocks](paygentic_test-clocks.md)	 - Test clocks provide programmable time control to simulate subscription and billing scenarios during testing
 * [paygentic users](paygentic_users.md)	 - A `User` is an entity granted access to an Organization's resources

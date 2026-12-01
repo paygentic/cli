@@ -1,0 +1,70 @@
+## paygentic contracts update
+
+Update
+
+### Synopsis
+
+Edits the draft while the contract was never approved. Once it is approved, the first PATCH opens a pending change as a copy of the version in force with the fields sent applied, and later PATCHes edit that change. The version in force does not change until the pending change is approved.
+
+Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`.
+
+When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
+
+When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract stays waiting, and `validation` lists `CONTRACT_RETILE_NOT_AVAILABLE`.
+
+```
+paygentic contracts update [flags]
+```
+
+### Examples
+
+```
+  paygentic contracts update --id <id>
+```
+
+### Options
+
+```
+      --auto-approve string             JSON object
+      --auto-charge                     Charge the invoices with the customer's stored payment method.
+      --bank-transfer-only              Pay the invoices by bank transfer only.
+      --based-on-updated-at updatedAt   The updatedAt of the draft or pending change you read. It is required to edit a draft or a pending change. A different value answers 409 `CONTRACT_CHANGED`.
+      --billing-anchor string           The date the contract's billing cycles are counted from. Null: the contract start.
+      --billing-starts-at string        The date billing starts. Null: the contract start.
+      --body string                     Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --contract-end string             date/time value
+      --contract-start string           date/time value
+      --currency string                 string value
+      --customer-id string              Unique identifier for a customer
+  -h, --help                            help for update
+  -i, --id string                       The contract ID. [required]
+  -l, --lines id                        The complete set of lines. An entry with an id keeps that line and changes the fields sent. An entry without one is a new line. A line left out is removed.
+      --name string                     string value
+      --note string                     string value
+      --terminated-at string            End the contract early on this date.
+      --termination-reason string       string value
+  -u, --uplift-percent string           The yearly price uplift, in percent.
+```
+
+### Options inherited from parent commands
+
+```
+      --agent-mode             Enable structured errors and default TOON output for AI coding agents. Automatically enabled when a known agent environment is detected (CLAUDE_CODE, CURSOR_AGENT, etc.). Use --agent-mode=false to disable.
+      --bearer-auth string     API key authentication
+      --color string           Control colored output: auto (color when output is a TTY), always, or never. Respects NO_COLOR and FORCE_COLOR env vars. (default "auto")
+  -d, --debug                  Log request and response diagnostics to stderr
+      --dry-run                Preview the request that would be sent without executing it (output to stderr)
+  -H, --header stringArray     Set a custom HTTP request header (format: "Key: Value"). Can be specified multiple times.
+      --include-headers        Include HTTP response headers in the output
+  -q, --jq string              Filter and transform output using a jq expression (e.g., '.name', '.items[] | .id')
+      --no-interactive         Disable all interactive features (auto-prompting, explorer auto-launch, TUI forms)
+  -o, --output-format string   Specify the output format. Options: pretty, json, yaml, table, toon. (default "pretty")
+      --server string          Select a server by index (for indexed servers) or name (for named servers)
+      --server-url string      Override the default server URL
+      --timeout string         HTTP request timeout (e.g., 30s, 5m, 100ms)
+      --usage                  Print the CLI Usage schema in KDL format
+```
+
+### SEE ALSO
+
+* [paygentic contracts](paygentic_contracts.md)	 - A `Contract` is a set of priced lines with a fixed term, owned by one customer and billed in one currency

@@ -324,14 +324,14 @@ Configuration is stored in `~/.config/paygentic/config.yaml`.
 * [`create-subscription-adjustment`](docs/paygentic_subscriptions_create-subscription-adjustment.md) - Create Adjustment
 * [`delete-subscription-adjustment`](docs/paygentic_subscriptions_delete-subscription-adjustment.md) - Delete Adjustment
 
-### [subscription-proposals](docs/paygentic_subscription-proposals.md)
+### [contracts](docs/paygentic_contracts.md)
 
-* [`list`](docs/paygentic_subscription-proposals_list.md) - List
-* [`create`](docs/paygentic_subscription-proposals_create.md) - Create
-* [`get`](docs/paygentic_subscription-proposals_get.md) - Get
-* [`update`](docs/paygentic_subscription-proposals_update.md) - Amend
-* [`decide`](docs/paygentic_subscription-proposals_decide.md) - Approve or reject
-* [`list-subscription-proposal-projected-invoices`](docs/paygentic_subscription-proposals_list-subscription-proposal-projected-invoices.md) - List projected
+* [`create`](docs/paygentic_contracts_create.md) - Create
+* [`list`](docs/paygentic_contracts_list.md) - List
+* [`get`](docs/paygentic_contracts_get.md) - Get
+* [`update`](docs/paygentic_contracts_update.md) - Update
+* [`decide`](docs/paygentic_contracts_decide.md) - Approve or reject
+* [`get-contract-projected`](docs/paygentic_contracts_get-contract-projected.md) - Projected invoices
 
 ### [users](docs/paygentic_users.md)
 

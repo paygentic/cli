@@ -294,10 +294,12 @@ type Invoice struct {
 	PaidAmount string `json:"paidAmount"`
 	// When the invoice was paid (null if not yet paid)
 	PaidAt optionalnullable.OptionalNullable[time.Time] `json:"paidAt,omitzero"`
-	// When the invoice was issued, in the subscription's effective time (test-clock time on a test clock). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued.
+	// When the invoice was issued, in its owner's effective time (test-clock time on the subscription's test clock, or for an invoice without one its customer's). Revenue and profitability windows count the invoice by this instant. Null until the invoice is issued.
 	IssuedAt optionalnullable.OptionalNullable[time.Time] `json:"issuedAt,omitzero"`
-	// Payment due date snapshotted at invoice-create time as the issue date + subscription.paymentTermDays, anchored to midnight UTC. Null only for invoices created before this feature shipped (no backfill).
+	// Payment due date: the issue date plus the invoice's payment term, at midnight UTC. Until the invoice is issued it is provisional and can still move; from issue it is fixed. Null only for invoices created before this field existed (no backfill).
 	DueAt optionalnullable.OptionalNullable[time.Time] `json:"dueAt,omitzero"`
+	// Payment term in days ("Net X"). On a DRAFT that belongs to a customer, the term set on it with `PATCH /v2/invoices/{id}`, or null when none is set and the invoice follows its customer's or merchant's term. Once issued, the term recorded on it at issue, or null where none was recorded. `dueAt` is the authoritative due date.
+	PaymentTermDays *int64 `json:"paymentTermDays"`
 	// Payment URL for completing payment (only present when status is ISSUED and unpaidAmount > 0)
 	PaymentURL optionalnullable.OptionalNullable[string] `json:"paymentUrl,omitzero"`
 	// Link to the invoice document, or null when there is none. For Paygentic-rendered documents this is GET /v2/invoices/{id}/pdf, which requires authentication; for documents supplied by the tax provider it is the provider's own direct link. The URL is stable and does not expire. Branch on pdfSource rather than on the shape of this URL.
@@ -316,8 +318,8 @@ type Invoice struct {
 	SequenceNumber int64 `json:"sequenceNumber"`
 	// The current status of the invoice. PROJECTED is returned only by GET /v2/invoices/projected and is never the status of a stored invoice.
 	Status InvoiceStatus `json:"status"`
-	// The subscription ID this invoice belongs to
-	SubscriptionID string `json:"subscriptionId"`
+	// The subscription ID this invoice belongs to. Absent on an invoice that belongs to a customer rather than a subscription.
+	SubscriptionID *string `json:"subscriptionId,omitzero"`
 	// The customer ID that owns this invoice
 	CustomerID string `json:"customerId"`
 	// Subtotal in decimal dollars (real-time for ACTIVE/CLOSING/CLOSED, cached otherwise)
@@ -490,6 +492,13 @@ func (i *Invoice) GetDueAt() optionalnullable.OptionalNullable[time.Time] {
 	return i.DueAt
 }
 
+func (i *Invoice) GetPaymentTermDays() *int64 {
+	if i == nil {
+		return nil
+	}
+	return i.PaymentTermDays
+}
+
 func (i *Invoice) GetPaymentURL() optionalnullable.OptionalNullable[string] {
 	if i == nil {
 		return nil
@@ -553,9 +562,9 @@ func (i *Invoice) GetStatus() InvoiceStatus {
 	return i.Status
 }
 
-func (i *Invoice) GetSubscriptionID() string {
+func (i *Invoice) GetSubscriptionID() *string {
 	if i == nil {
-		return ""
+		return nil
 	}
 	return i.SubscriptionID
 }

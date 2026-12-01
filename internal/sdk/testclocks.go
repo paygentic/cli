@@ -749,7 +749,7 @@ func (s *TestClocks) Advance(ctx context.Context, request operations.AdvanceTest
 }
 
 // Delete
-// Soft deletes a test clock. The clock will be marked as deleted but not removed from the database.
+// Soft deletes a test clock. The clock will be marked as deleted but not removed from the database. Customers that carry the clock are detached from it.
 func (s *TestClocks) Delete(ctx context.Context, request operations.DeleteTestClockRequest, opts ...operations.Option) (*operations.DeleteTestClockResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

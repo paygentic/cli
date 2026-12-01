@@ -19,13 +19,15 @@ paygentic customers update [flags]
 ### Options
 
 ```
-      --body string                    Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -e, --external-id string             Merchant-defined identifier for this customer in their own system. Set to null to clear.
-  -h, --help                           help for update
-  -i, --id string                      The unique identifier of the customer. [required]
-  -n, --notification-settings string   Notification preferences for this customer. Only provided fields are updated.
-      --tax-id string                  Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
-      --tax-rates string               JSON value (one of: number | object)
+      --body string                         Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -e, --external-id string                  Merchant-defined identifier for this customer in their own system. Set to null to clear.
+  -h, --help                                help for update
+  -i, --id string                           The unique identifier of the customer. [required]
+  -n, --notification-settings string        Notification preferences for this customer. Only provided fields are updated.
+  -p, --payment-term-days paymentTermDays   Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own paymentTermDays. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+      --tax-id string                       Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
+      --tax-rates string                    JSON value (one of: number | object)
+      --test-clock-id string                A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
 ```
 
 ### Options inherited from parent commands
