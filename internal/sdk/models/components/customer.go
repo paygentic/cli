@@ -131,6 +131,10 @@ type Customer struct {
 	TaxID *string `json:"taxId,omitzero"`
 	// Merchant-defined identifier for this customer in their own system.
 	ExternalID *string `json:"externalId,omitzero"`
+	// Payment term in days of this customer's invoices that belong to the customer rather than to a subscription, and of subscriptions started for it without their own term. Absent when the customer takes the merchant's `defaultPaymentTermDays`.
+	PaymentTermDays *int64 `json:"paymentTermDays,omitzero"`
+	// The test clock of this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock.
+	TestClockID *string `json:"testClockId,omitzero"`
 	// An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)
 	TaxRates  map[string]float64 `json:"taxRates,omitzero"`
 	UpdatedAt time.Time          `json:"updatedAt"`
@@ -204,6 +208,20 @@ func (c *Customer) GetExternalID() *string {
 		return nil
 	}
 	return c.ExternalID
+}
+
+func (c *Customer) GetPaymentTermDays() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.PaymentTermDays
+}
+
+func (c *Customer) GetTestClockID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TestClockID
 }
 
 func (c *Customer) GetTaxRates() map[string]float64 {

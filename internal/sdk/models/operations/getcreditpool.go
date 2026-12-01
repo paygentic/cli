@@ -22,7 +22,7 @@ func (g *GetCreditPoolRequest) GetID() string {
 type GetCreditPoolResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Credit pool details
-	CreditPool *components.CreditPool
+	CreditPoolWithBalance *components.CreditPoolWithBalance
 }
 
 func (g GetCreditPoolResponse) MarshalJSON() ([]byte, error) {
@@ -43,9 +43,9 @@ func (g *GetCreditPoolResponse) GetHTTPMeta() components.HTTPMetadata {
 	return g.HTTPMeta
 }
 
-func (g *GetCreditPoolResponse) GetCreditPool() *components.CreditPool {
+func (g *GetCreditPoolResponse) GetCreditPoolWithBalance() *components.CreditPoolWithBalance {
 	if g == nil {
 		return nil
 	}
-	return g.CreditPool
+	return g.CreditPoolWithBalance
 }

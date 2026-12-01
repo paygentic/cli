@@ -10,7 +10,7 @@ import (
 	"github.com/paygentic/cli/internal/sdk/sdkinternal/utils"
 )
 
-// NextActionAt - Filter for invoices ready for processing (platform only)
+// NextActionAt - Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet.
 type NextActionAt string
 
 const (
@@ -93,7 +93,7 @@ type ListInvoicesRequest struct {
 	Limit *int64 `default:"10" queryParam:"style=form,explode=true,name=limit"`
 	// Number of invoices to skip for pagination
 	Offset *int64 `default:"0" queryParam:"style=form,explode=true,name=offset"`
-	// Filter for invoices ready for processing (platform only)
+	// Filter for invoices ready for processing (platform only). Lists subscription invoices only: invoices that belong to a customer are not processed this way yet.
 	NextActionAt *NextActionAt `queryParam:"style=form,explode=true,name=nextActionAt"`
 	// Filter invoices by status
 	Status *ListInvoicesStatus `queryParam:"style=form,explode=true,name=status"`

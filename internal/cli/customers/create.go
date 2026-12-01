@@ -22,6 +22,8 @@ var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "tax-id", FieldPath: "TaxID", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Supplying this value enables inter-company tax handling and exemption from standard tax collection."},
 	{FlagName: "external-id", Shorthand: "e", FieldPath: "ExternalID", Kind: flagutil.FlagKindString, Optional: true, Description: "Merchant-defined identifier for this customer in their own system."},
 	{FlagName: "tax-rates", FieldPath: "TaxRates", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"taxRates,omitempty"`, Description: "An object mapping plan IDs, metric IDs, or 'default' to a tax rate percentage (e.g., 13 for 13%)"},
+	{FlagName: "payment-term-days", Shorthand: "p", FieldPath: "PaymentTermDays", Kind: flagutil.FlagKindInt64, Optional: true, Description: "Payment term in days (\"Net X\") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own `paymentTermDays`. Without it both take the merchant's `defaultPaymentTermDays`."},
+	{FlagName: "test-clock-id", FieldPath: "TestClockID", Kind: flagutil.FlagKindString, Optional: true, Description: "A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production."},
 }
 
 // initCreateCmd initializes the create command.

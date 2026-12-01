@@ -72,7 +72,7 @@ type Paygentic struct {
 	Prices *Prices
 	// A `PricingUnit` is a merchant-scoped catalog object that names a credit denomination and the rate (`conversionRate`) at which it converts to an invoicing `currency`. Credit-denominated prices draw a customer's balance for the unit; the unit holds no balance itself.
 	PricingUnits *PricingUnits
-	// A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. The balance itself lives on grants, not on the pool; the pool survives subscription changes. There is one pool per `(customer, pricingUnit)`.
+	// A `CreditPool` is the `(customer, pricingUnit)` identity that credit-denominated prices draw down. Credits are added by grants. The pool survives subscription changes, and there is one pool per `(customer, pricingUnit)`. Read what the customer can spend from `balance` on `GET /v0/creditPools/{id}`.
 	CreditPools *CreditPools
 	// A `Product` is an offering sold by a `Merchant`. It includes product metadata like title, summary, and pricing details. `Plans`, `Prices`, and `Subscriptions` are all associated with products.
 	Products *Products
@@ -80,8 +80,8 @@ type Paygentic struct {
 	Sources *Sources
 	// A `Subscription` is a customer's commitment to purchase a `Product` following the terms of a `Plan` and its linked `Prices`.
 	Subscriptions *Subscriptions
-	// A `SubscriptionProposal` holds the values of a subscription until a person on your team approves or rejects it. Nothing is billed while it waits.
-	SubscriptionProposals *SubscriptionProposals
+	// A `Contract` is a set of priced lines with a fixed term, owned by one customer and billed in one currency. Every contract, and every change to it, is approved before it bills.
+	Contracts *Contracts
 	// A `User` is an entity granted access to an Organization's resources. All operations are performed by users.
 	Users *Users
 	// Invoice V2 operations supporting billing cycles organized by time periods. Warning: v0 invoice endpoints are no longer supported.
@@ -222,7 +222,7 @@ func New(opts ...SDKOption) *Paygentic {
 	sdk.Products = newProducts(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Sources = newSources(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Subscriptions = newSubscriptions(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.SubscriptionProposals = newSubscriptionProposals(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Contracts = newContracts(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Users = newUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.InvoicesV2 = newInvoicesV2(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Payments = newPayments(sdk, sdk.sdkConfiguration, sdk.hooks)
