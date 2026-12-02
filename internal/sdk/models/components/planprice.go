@@ -41,6 +41,7 @@ const (
 	PlanPriceModelDynamic    PlanPriceModel = "dynamic"
 	PlanPriceModelVolume     PlanPriceModel = "volume"
 	PlanPriceModelPercentage PlanPriceModel = "percentage"
+	PlanPriceModelPackage    PlanPriceModel = "package"
 )
 
 func (e PlanPriceModel) ToPointer() *PlanPriceModel {
@@ -51,7 +52,7 @@ func (e PlanPriceModel) ToPointer() *PlanPriceModel {
 func (e *PlanPriceModel) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "standard", "dynamic", "volume", "percentage":
+		case "standard", "dynamic", "volume", "percentage", "package":
 			return true
 		}
 	}

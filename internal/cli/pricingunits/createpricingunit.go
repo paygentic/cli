@@ -19,7 +19,7 @@ var createPricingUnitCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "merchant-id", Shorthand: "m", FieldPath: "MerchantID", Kind: flagutil.FlagKindString, Required: true, Description: "Unique identifier for an organization [required]"},
 	{FlagName: "identifier", Shorthand: "i", FieldPath: "Identifier", Kind: flagutil.FlagKindString, Required: true, Description: "Programmatic identifier, a slug unique per merchant (e.g. `credits`). [required]"},
 	{FlagName: "display-name", FieldPath: "DisplayName", Kind: flagutil.FlagKindString, Required: true, Description: "Human-readable name shown in the UI. [required]"},
-	{FlagName: "short-name", Shorthand: "s", FieldPath: "ShortName", Kind: flagutil.FlagKindString, Required: true, Description: "Short label used on invoice lines (e.g. `credits`). [required]"},
+	{FlagName: "short-name", Shorthand: "s", FieldPath: "ShortName", Kind: flagutil.FlagKindString, Required: true, Description: "Short label for the unit (e.g. `credits`). It is the unit name on credit overage lines. [required]"},
 	{FlagName: "conversion-rate", FieldPath: "ConversionRate", Kind: flagutil.FlagKindString, Required: true, Description: "Default rate converting one credit to the invoicing currency ($/credit), as a decimal string. [required]"},
 	{FlagName: "currency", FieldPath: "Currency", Kind: flagutil.FlagKindString, Required: true, Description: "ISO 4217 currency code that `conversionRate` maps to (e.g. `USD`). [required]"},
 }
