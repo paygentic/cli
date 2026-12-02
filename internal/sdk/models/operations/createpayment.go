@@ -18,6 +18,7 @@ const (
 	CurrencyEur Currency = "EUR"
 	CurrencyGbp Currency = "GBP"
 	CurrencyAud Currency = "AUD"
+	CurrencyCad Currency = "CAD"
 )
 
 func (e Currency) ToPointer() *Currency {
@@ -36,6 +37,8 @@ func (e *Currency) UnmarshalJSON(data []byte) error {
 	case "GBP":
 		fallthrough
 	case "AUD":
+		fallthrough
+	case "CAD":
 		*e = Currency(v)
 		return nil
 	default:

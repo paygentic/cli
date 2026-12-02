@@ -10,7 +10,7 @@ Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pend
 
 When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
-When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract stays waiting, and `validation` lists `CONTRACT_RETILE_NOT_AVAILABLE`.
+When the draft or the pending change, with this PATCH applied, has `autoApprove.contract: true`, the PATCH needs the `contracts:approve` permission and answers 403 without it. This is so even when the body does not send `autoApprove`, for example a rename of a contract that already auto-approves. Such a PATCH approves a draft in the same request when its content is valid. When it is not valid, the draft stays waiting and `validation` lists the errors. A pending change to an approved contract is approved the same way, and its terms apply from each line's next billing moment. When an invoice of the contract is being calculated, the PATCH answers 409 `CONTRACT_INVOICE_CALCULATING` and writes nothing; retry it in a moment.
 
 ```
 paygentic contracts update [flags]
@@ -25,25 +25,25 @@ paygentic contracts update [flags]
 ### Options
 
 ```
-      --auto-approve string             JSON object
-      --auto-charge                     Charge the invoices with the customer's stored payment method.
-      --bank-transfer-only              Pay the invoices by bank transfer only.
-      --based-on-updated-at updatedAt   The updatedAt of the draft or pending change you read. It is required to edit a draft or a pending change. A different value answers 409 `CONTRACT_CHANGED`.
-      --billing-anchor string           The date the contract's billing cycles are counted from. Null: the contract start.
-      --billing-starts-at string        The date billing starts. Null: the contract start.
-      --body string                     Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-      --contract-end string             date/time value
-      --contract-start string           date/time value
-      --currency string                 string value
-      --customer-id string              Unique identifier for a customer
-  -h, --help                            help for update
-  -i, --id string                       The contract ID. [required]
-  -l, --lines id                        The complete set of lines. An entry with an id keeps that line and changes the fields sent. An entry without one is a new line. A line left out is removed.
-      --name string                     string value
-      --note string                     string value
-      --terminated-at string            End the contract early on this date.
-      --termination-reason string       string value
-  -u, --uplift-percent string           The yearly price uplift, in percent.
+      --auto-approve string                           JSON object
+      --auto-charge                                   Charge the invoices with the customer's stored payment method.
+      --bank-transfer-only                            Pay the invoices by bank transfer only.
+      --based-on-updated-at updatedAt                 The updatedAt of the draft or pending change you read. It is required to edit a draft or a pending change. A different value answers 409 `CONTRACT_CHANGED`.
+      --billing-anchor string                         The date the contract's billing cycles are counted from. Null: the contract start.
+      --billing-starts-at string                      The date billing starts. Null: the contract start.
+      --body string                                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --contract-end string                           date/time value
+      --contract-start string                         date/time value
+      --currency string                               string value
+      --customer-id string                            Unique identifier for a customer
+  -h, --help                                          help for update
+  -i, --id string                                     The contract ID. [required]
+  -l, --lines id                                      The complete set of lines. An entry with an id keeps that line and changes the fields sent. An entry without one is a new line. A line left out is removed.
+      --name string                                   string value
+      --note string                                   string value
+      --terminated-at string                          End the contract early on this date.
+      --termination-reason string                     string value
+  -u, --uplift-percent CONTRACT_UPLIFT_OUT_OF_RANGE   The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a CONTRACT_UPLIFT_OUT_OF_RANGE validation error and cannot be approved.
 ```
 
 ### Options inherited from parent commands

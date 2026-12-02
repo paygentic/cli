@@ -17,7 +17,7 @@ import (
 
 var createCreditPoolGrantCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
-	{FlagName: "amount", Shorthand: "a", FieldPath: "Body.Amount", Kind: flagutil.FlagKindFloat64, Required: true, Description: "Credits to allocate (in the pool's pricing unit). [required]"},
+	{FlagName: "amount", Shorthand: "a", FieldPath: "Body.Amount", Kind: flagutil.FlagKindFloat64, Required: true, Description: "Credits to allocate (in the pool's pricing unit), up to 8 decimal places. [required]"},
 	{FlagName: "priority", Shorthand: "p", FieldPath: "Body.Priority", Kind: flagutil.FlagKindInt64, Optional: true, Description: "Drawdown priority (lower = consumed first). Defaults to 0."},
 	{FlagName: "effective-at", FieldPath: "Body.EffectiveAt", Kind: flagutil.FlagKindDateTime, Optional: true, Description: "When the block becomes active. Defaults to now (or the customer's active-subscription test-clock time)."},
 	{FlagName: "recurrence-period", FieldPath: "Body.RecurrencePeriod", Kind: flagutil.FlagKindString, Optional: true, Description: "ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope."},

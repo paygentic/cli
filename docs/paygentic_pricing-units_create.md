@@ -26,7 +26,7 @@ paygentic pricing-units create [flags]
   -h, --help                      help for create
   -i, --identifier credits        Programmatic identifier, a slug unique per merchant (e.g. credits). [required]
   -m, --merchant-id string        Unique identifier for an organization [required]
-  -s, --short-name credits        Short label used on invoice lines (e.g. credits). [required]
+  -s, --short-name credits        Short label for the unit (e.g. credits). It is the unit name on credit overage lines. [required]
 ```
 
 ### Options inherited from parent commands

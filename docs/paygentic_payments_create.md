@@ -21,7 +21,7 @@ paygentic payments create [flags]
 ```
   -a, --amount string                 Payment amount in decimal format (e.g. '10.50'). Minimum 1.00, maximum 5,000.00. Contact support for higher limits. [required]
       --body string                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-      --currency string               ISO 4217 currency code. (options: USD, EUR, GBP, AUD) [required]
+      --currency string               ISO 4217 currency code. (options: USD, EUR, GBP, AUD, CAD) [required]
       --customer-id string            Optional customer ID. Must belong to this merchant.
   -e, --expires-in string             ISO 8601 duration for the payment lifetime. Defaults to P30D (30 days). Maximum is P31D (31 days). Examples: PT1H, P1D, P7D, P30D.
   -f, --failure-redirect-url string   URL to redirect the customer to after a failed payment.

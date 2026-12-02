@@ -17,7 +17,7 @@ import (
 
 var createCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "amount", Shorthand: "a", FieldPath: "Amount", Kind: flagutil.FlagKindString, Required: true, Description: "Payment amount in decimal format (e.g. '10.50'). Minimum 1.00, maximum 5,000.00. Contact support for higher limits. [required]"},
-	{FlagName: "currency", FieldPath: "Currency", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"USD", "EUR", "GBP", "AUD"}, Description: "ISO 4217 currency code. (options: USD, EUR, GBP, AUD) [required]"},
+	{FlagName: "currency", FieldPath: "Currency", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"USD", "EUR", "GBP", "AUD", "CAD"}, Description: "ISO 4217 currency code. (options: USD, EUR, GBP, AUD, CAD) [required]"},
 	{FlagName: "merchant-id", FieldPath: "MerchantID", Kind: flagutil.FlagKindString, Optional: true, Description: "Merchant organization ID. Required when using an API key that is not scoped to a single merchant."},
 	{FlagName: "customer-id", FieldPath: "CustomerID", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional customer ID. Must belong to this merchant."},
 	{FlagName: "idempotency-key", Shorthand: "i", FieldPath: "IdempotencyKey", Kind: flagutil.FlagKindString, Optional: true, Description: "Client-provided key for safe retries. If a payment with the same key already exists, the existing payment is returned."},

@@ -19,7 +19,7 @@ paygentic credit-pools create-credit-pool-grant [flags]
 ### Options
 
 ```
-  -a, --amount float                    Credits to allocate (in the pool's pricing unit). [required]
+  -a, --amount float                    Credits to allocate (in the pool's pricing unit), up to 8 decimal places. [required]
       --body string                     Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --effective-at string             When the block becomes active. Defaults to now (or the customer's active-subscription test-clock time).
       --expires-at string               When the block expires (per-block expiry).
