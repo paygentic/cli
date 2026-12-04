@@ -19,7 +19,8 @@ paygentic invoices-v2 list [flags]
 ### Options
 
 ```
-  -c, --customer-id string       Filter invoices by customer ID. Authorizes against the customer's merchant; takes precedence as the merchant source when combined with other filters.
+      --contract-id customerId   Filter to the invoices that carry at least one line item of this contract: a line generated from it, or a manual line added to one of its lines. Authorizes against the contract's merchant, as customerId does; a `customerId` or `merchantId` sent beside it narrows the list.
+      --customer-id string       Filter invoices by customer ID. Authorizes against the customer's merchant; takes precedence as the merchant source when combined with other filters.
   -h, --help                     help for list
   -l, --limit int                Maximum number of invoices to return (default 10)
   -m, --merchant-id string       Filter invoices by merchant ID

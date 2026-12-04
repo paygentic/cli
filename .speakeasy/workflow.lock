@@ -2,8 +2,8 @@ speakeasyVersion: 1.761.4
 sources:
     Paygentic API:
         sourceNamespace: paygentic-api
-        sourceRevisionDigest: sha256:9d232c684ae01f53db2171e1d443c7e48bb88ffbc6ca9df64022f46879b7cb82
-        sourceBlobDigest: sha256:aeefca8ebec6856775a9031a855c090a13391092074ab44fe25c10dac00a9a8b
+        sourceRevisionDigest: sha256:fc45a97d7f3bb1d0f250958459cb41feb0c3f5aa9dbae9163e9ec44827c5259a
+        sourceBlobDigest: sha256:68fbf6a0e129ee7fd87fc04bf65a56431f1fbde9e73649a49ba5c56a95becc14
         tags:
             - latest
     paygentic-OAS:
@@ -16,8 +16,8 @@ targets:
     paygentic:
         source: Paygentic API
         sourceNamespace: paygentic-api
-        sourceRevisionDigest: sha256:9d232c684ae01f53db2171e1d443c7e48bb88ffbc6ca9df64022f46879b7cb82
-        sourceBlobDigest: sha256:aeefca8ebec6856775a9031a855c090a13391092074ab44fe25c10dac00a9a8b
+        sourceRevisionDigest: sha256:fc45a97d7f3bb1d0f250958459cb41feb0c3f5aa9dbae9163e9ec44827c5259a
+        sourceBlobDigest: sha256:68fbf6a0e129ee7fd87fc04bf65a56431f1fbde9e73649a49ba5c56a95becc14
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.761.4
