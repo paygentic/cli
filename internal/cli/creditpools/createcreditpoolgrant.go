@@ -23,7 +23,7 @@ var createCreditPoolGrantCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "recurrence-period", FieldPath: "Body.RecurrencePeriod", Kind: flagutil.FlagKindString, Optional: true, Description: "ISO-8601 duration (e.g. `P1M`). When set, `amount` is re-added each interval within the block's envelope."},
 	{FlagName: "recurrence-anchor", FieldPath: "Body.RecurrenceAnchor", Kind: flagutil.FlagKindDateTime, Optional: true, Description: "Recurrence phase anchor. Defaults to `effectiveAt`. Only valid with `recurrencePeriod`."},
 	{FlagName: "expires-at", FieldPath: "Body.ExpiresAt", Kind: flagutil.FlagKindDateTime, Optional: true, Description: "When the block expires (per-block expiry)."},
-	{FlagName: "idempotency-key", FieldPath: "Body.IdempotencyKey", Kind: flagutil.FlagKindString, Optional: true, Description: "Idempotency key; a repeat with the same key returns the existing grant."},
+	{FlagName: "idempotency-key", FieldPath: "Body.IdempotencyKey", Kind: flagutil.FlagKindString, Optional: true, Description: "Idempotency key; a repeat with the same key returns the existing grant. Keys starting with `sub-refill:` or `sub-activate:` are reserved for Paygentic and are refused with a 400."},
 }
 
 // initCreateCreditPoolGrantCmd initializes the create-credit-pool-grant command.

@@ -6,6 +6,7 @@ package components
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/paygentic/cli/internal/sdk/optionalnullable"
 	"github.com/paygentic/cli/internal/sdk/sdkinternal/utils"
 	"time"
 )
@@ -43,6 +44,10 @@ type Contract struct {
 	// Unique identifier for a customer
 	CustomerID string `json:"customerId"`
 	Currency   string `json:"currency"`
+	// The contract this one renews, or null.
+	RenewalOf optionalnullable.OptionalNullable[string] `json:"renewalOf,omitzero"`
+	// The renewal of this contract that was not rejected, or null.
+	RenewedBy optionalnullable.OptionalNullable[string] `json:"renewedBy,omitzero"`
 	// `draft` and `rejected` hold while the contract was never approved. After approval the status follows the dates, on the customer's clock: `scheduled` before `contractStart`, `active` from it, and `ended` once `contractEnd` or `terminatedAt` has passed.
 	Status ContractStatus `json:"status"`
 	// When the contract was first written: the `createdAt` of its first version. It does not change when a version is approved or changed.
@@ -53,10 +58,12 @@ type Contract struct {
 	ContractEnd       time.Time                  `json:"contractEnd"`
 	// The date the contract's billing cycles are counted from.
 	BillingAnchor *time.Time `json:"billingAnchor"`
-	// The date billing starts, when it is not the contract start.
+	// The date billing starts, when it is not the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
 	BillingStartsAt *time.Time `json:"billingStartsAt"`
 	// The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a `CONTRACT_UPLIFT_OUT_OF_RANGE` validation error and cannot be approved.
-	UpliftPercent    *string `json:"upliftPercent"`
+	UpliftPercent *string `json:"upliftPercent"`
+	// The term of each renewal: `off`, or an ISO 8601 duration such as `P1Y`.
+	AutoRenewal      *string `json:"autoRenewal,omitzero"`
 	Note             *string `json:"note"`
 	AutoCharge       bool    `json:"autoCharge"`
 	BankTransferOnly bool    `json:"bankTransferOnly"`
@@ -80,6 +87,8 @@ type Contract struct {
 	Validation []ContractValidationError `json:"validation,omitzero"`
 	// Where the draft or pending change shares an item or a billable metric with another live contract of the customer. Present on the answer to one contract, not on a list.
 	Conflicts []ContractConflictWarning `json:"conflicts,omitzero"`
+	// Notes on the pending change that never stop its approval, such as `CONTRACT_HAS_RENEWAL`. Present on the answer to one contract, not on a list.
+	Warnings []ContractWarning `json:"warnings,omitzero"`
 }
 
 func (c Contract) MarshalJSON() ([]byte, error) {
@@ -126,6 +135,20 @@ func (c *Contract) GetCurrency() string {
 		return ""
 	}
 	return c.Currency
+}
+
+func (c *Contract) GetRenewalOf() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.RenewalOf
+}
+
+func (c *Contract) GetRenewedBy() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.RenewedBy
 }
 
 func (c *Contract) GetStatus() ContractStatus {
@@ -189,6 +212,13 @@ func (c *Contract) GetUpliftPercent() *string {
 		return nil
 	}
 	return c.UpliftPercent
+}
+
+func (c *Contract) GetAutoRenewal() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AutoRenewal
 }
 
 func (c *Contract) GetNote() *string {
@@ -301,4 +331,11 @@ func (c *Contract) GetConflicts() []ContractConflictWarning {
 		return nil
 	}
 	return c.Conflicts
+}
+
+func (c *Contract) GetWarnings() []ContractWarning {
+	if c == nil {
+		return nil
+	}
+	return c.Warnings
 }
