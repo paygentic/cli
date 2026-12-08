@@ -25,6 +25,7 @@ paygentic items create [flags]
       --merchant-id string   Unique identifier for an organization [required]
       --metadata string      Optional key-value metadata
   -n, --name string          Canonical sellable name for the Item [required]
+  -r, --renewal string       Whether a contract line for this item renews with its contract when the line does not say. include renews it, exclude ends it with the contract. When null, a one-off line is excluded and any other line is included. (options: include, exclude)
 ```
 
 ### Options inherited from parent commands

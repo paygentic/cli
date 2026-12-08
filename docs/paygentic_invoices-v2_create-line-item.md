@@ -4,7 +4,7 @@ Create Manual Line Item
 
 ### Synopsis
 
-Create a manual line item: an ad-hoc charge or credit that flows through the same collection pipeline as generated items. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. A line with contractLineId belongs to that line of an approved contract, at the version in force, and is in the contract's currency; it is refused with 404 when no contract of yours holds the line, and with 409 when the contract was never approved or the version in force no longer has the line. Two lines may share one contract line and periodStart. A line with customerId alone belongs to the customer only: it is collected at its invoiceAt onto an invoice of the customer, one per currency, which stops at DRAFT for approval and is not charged automatically.
+Create a manual line item: an ad-hoc charge or credit that flows through the same collection pipeline as generated items. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. A line with contractLineId belongs to that line of an approved contract, at the version in force, and is in the contract's currency; it is refused with 404 when no contract of yours holds the line, and with 409 when the contract was never approved or the version in force no longer has the line. Two lines may share one contract line and periodStart. A line with customerId alone belongs to the customer only: it is collected at its invoiceAt onto an invoice of the customer, one per currency, which stops at DRAFT for approval and is not charged automatically. A line with invoiceId goes on that invoice while it is ACTIVE, CLOSING or DRAFT; a DRAFT is calculated again with the line before it can be approved.
 
 ```
 paygentic invoices-v2 create-line-item [flags]
@@ -27,10 +27,10 @@ paygentic invoices-v2 create-line-item [flags]
       --body-param.display-name string       Human-readable label shown on the invoice. [required]
       --body-param.idempotency-key string    Optional caller-provided idempotency key. Auto-generated if not provided.
       --body-param.invoice-at string         When to collect this item into an invoice. Defaults to now. Ignored when invoiceId is provided.
-      --body-param.invoice-id string         The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE or CLOSING; any other status is refused with 409.
+      --body-param.invoice-id string         The invoice ID to attach this item directly to. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided. The invoice must be ACTIVE, CLOSING or DRAFT; any other status is refused with 409. A DRAFT goes back to CLOSED and is calculated again with the line, so its totals and estimated tax include the line before it can be approved. Without periodStart and periodEnd, the line is dated now, kept inside the invoice's period.
       --body-param.item-id string            Optional item to tag this line with, for accounting/GL mapping. Must belong to the caller's merchant and must not be archived. A manual line has no price, so it is never reached by a later restamp — supplying it here is the only opportunity to tag it.
-      --body-param.period-end string         End of the billing period for display purposes. Defaults to now.
-      --body-param.period-start string       Start of the billing period for display purposes. Defaults to now.
+      --body-param.period-end string         End of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is before the periodStart you send, it is periodStart.
+      --body-param.period-start string       Start of the billing period for display purposes. Defaults to now; with invoiceId, to now kept inside the invoice's period. If that default is after the periodEnd you send, it is periodEnd.
       --body-param.quantity float            Number of units. [required]
       --body-param.subscription-id string    The subscription ID. Exactly one of subscriptionId, contractLineId, customerId or invoiceId must be provided.
       --body-param.unit-price float          Price per unit as a decimal amount (e.g., 29.99 for $29.99). Can be negative for credits or adjustments. [required]

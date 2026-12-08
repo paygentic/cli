@@ -27,9 +27,10 @@ paygentic contracts create [flags]
 ```
       --auto-approve contract                         Two separate choices. contract: approve the contract, and each change to it, when it is written. It needs the `contracts:approve` permission. `invoices`: approve its invoices when they are collected. [required]
       --auto-charge                                   Charge the invoices with the customer's stored payment method. [required]
+      --auto-renewal off                              The term of each renewal: off, or an ISO 8601 duration of one day or more, such as `P1Y`. The renewal job creates the next contract this long, starting at `contractEnd`, the merchant's `contractRenewalLeadTime` before it. Left out on create, the contract takes the merchant's `contractAutoRenewalDefault`.
       --bank-transfer-only                            Pay the invoices by bank transfer only. [required]
       --billing-anchor string                         The date the contract's billing cycles are counted from. Null: the contract start.
-      --billing-starts-at string                      The date billing starts. Null: the contract start.
+      --billing-starts-at string                      The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
       --body string                                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --contract-end string                           [required]
       --contract-start string                         [required]
@@ -40,6 +41,7 @@ paygentic contracts create [flags]
   -l, --lines string                                  The contract's lines. Every entry is a new line. [required]
       --name string                                   [required]
       --note string                                   string value
+  -r, --renewal-of string                             Unique identifier for a contract.
   -u, --uplift-percent CONTRACT_UPLIFT_OUT_OF_RANGE   The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a CONTRACT_UPLIFT_OUT_OF_RANGE validation error and cannot be approved.
 ```
 

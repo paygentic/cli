@@ -6,7 +6,7 @@ Update
 
 Edits the draft while the contract was never approved. Once it is approved, the first PATCH opens a pending change as a copy of the version in force with the fields sent applied, and later PATCHes edit that change. The version in force does not change until the pending change is approved.
 
-Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`.
+Send `basedOnUpdatedAt` with the `updatedAt` you read, to edit a draft or a pending change. Without it, a contract that has one answers 409 `CONTRACT_PENDING_CHANGE_EXISTS`. A draft that changed since you read it answers 409 `CONTRACT_CHANGED`. A rejected contract answers 409 `CONTRACT_NOT_PENDING`. With `autoApprove.contract: true`, a change whose end runs past the start of the contract's renewal answers 409 `CONTRACT_RENEWED`, naming the renewal in `details.renewedBy`, and nothing is written.
 
 When you send `lines`, they are the complete set. A line you leave out is removed. Without `lines`, the lines stay as they are. The customer and the currency cannot change: send the same value or leave them out, else the response is 400 `CONTRACT_FIELD_FIXED`.
 
@@ -27,10 +27,11 @@ paygentic contracts update [flags]
 ```
       --auto-approve string                           JSON object
       --auto-charge                                   Charge the invoices with the customer's stored payment method.
+      --auto-renewal off                              The term of each renewal: off, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
       --bank-transfer-only                            Pay the invoices by bank transfer only.
       --based-on-updated-at updatedAt                 The updatedAt of the draft or pending change you read. It is required to edit a draft or a pending change. A different value answers 409 `CONTRACT_CHANGED`.
       --billing-anchor string                         The date the contract's billing cycles are counted from. Null: the contract start.
-      --billing-starts-at string                      The date billing starts. Null: the contract start.
+      --billing-starts-at string                      The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
       --body string                                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --contract-end string                           date/time value
       --contract-start string                         date/time value
@@ -41,6 +42,7 @@ paygentic contracts update [flags]
   -l, --lines id                                      The complete set of lines. An entry with an id keeps that line and changes the fields sent. An entry without one is a new line. A line left out is removed.
       --name string                                   string value
       --note string                                   string value
+  -r, --renewal-of string                             Fixed at create: a value other than the contract's own is refused.
       --terminated-at string                          End the contract early on this date.
       --termination-reason string                     string value
   -u, --uplift-percent CONTRACT_UPLIFT_OUT_OF_RANGE   The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a CONTRACT_UPLIFT_OUT_OF_RANGE validation error and cannot be approved.

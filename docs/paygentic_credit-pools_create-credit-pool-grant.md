@@ -25,7 +25,7 @@ paygentic credit-pools create-credit-pool-grant [flags]
       --expires-at string               When the block expires (per-block expiry).
   -h, --help                            help for create-credit-pool-grant
       --id string                       [required]
-      --idempotency-key string          Idempotency key; a repeat with the same key returns the existing grant.
+      --idempotency-key sub-refill:     Idempotency key; a repeat with the same key returns the existing grant. Keys starting with sub-refill: or `sub-activate:` are reserved for Paygentic and are refused with a 400.
   -p, --priority int                    Drawdown priority (lower = consumed first). Defaults to 0.
       --recurrence-anchor effectiveAt   Recurrence phase anchor. Defaults to effectiveAt. Only valid with `recurrencePeriod`.
       --recurrence-period P1M           ISO-8601 duration (e.g. P1M). When set, `amount` is re-added each interval within the block's envelope.
