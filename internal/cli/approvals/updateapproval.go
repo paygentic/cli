@@ -19,7 +19,7 @@ var updateApprovalCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "id", Shorthand: "i", FieldPath: "ID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
 	{FlagName: "decision", FieldPath: "Body.Decision", Kind: flagutil.FlagKindEnum, Required: true, EnumValues: []string{"approved", "rejected", "cancelled"}, Description: "approved/rejected: reviewer decision (maker-checker enforced). cancelled: recall a pending approval or reopen an approved one. (options: approved, rejected, cancelled) [required]"},
 	{FlagName: "note", Shorthand: "n", FieldPath: "Body.Note", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"note,omitempty"`, Description: "string value"},
-	{FlagName: "actor-id", Shorthand: "a", FieldPath: "Body.ActorID", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key."},
+	{FlagName: "actor-id", Shorthand: "a", FieldPath: "Body.ActorID", Kind: flagutil.FlagKindString, Optional: true, Description: "Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user."},
 }
 
 // initUpdateApprovalCmd initializes the update-approval command.

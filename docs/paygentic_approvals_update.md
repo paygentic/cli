@@ -19,7 +19,7 @@ paygentic approvals update [flags]
 ### Options
 
 ```
-  -a, --actor-id string   Optional. The real user id performing the action. Used when the request is made via a platform-level key on behalf of a human user. Ignored when the caller is a non-platform API key.
+  -a, --actor-id string   Deprecated and ignored. The reviewer, or the requester of a cancel, is always the authenticated caller; a supplied value never names another user.
       --body string       Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --decision string   approved/rejected: reviewer decision (maker-checker enforced). cancelled: recall a pending approval or reopen an approved one. (options: approved, rejected, cancelled) [required]
   -h, --help              help for update

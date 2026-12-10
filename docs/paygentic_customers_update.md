@@ -19,15 +19,16 @@ paygentic customers update [flags]
 ### Options
 
 ```
-      --body string                         Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -e, --external-id string                  Merchant-defined identifier for this customer in their own system. Set to null to clear.
-  -h, --help                                help for update
-  -i, --id string                           The unique identifier of the customer. [required]
-  -n, --notification-settings string        Notification preferences for this customer. Only provided fields are updated.
-  -p, --payment-term-days paymentTermDays   Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own paymentTermDays. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
-      --tax-id string                       Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
-      --tax-rates string                    JSON value (one of: number | object)
-      --test-clock-id string                A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
+      --body string                                                       Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -e, --external-id string                                                Merchant-defined identifier for this customer in their own system. Set to null to clear.
+  -h, --help                                                              help for update
+      --id string                                                         The unique identifier of the customer. [required]
+      --invoice-payment-details PAYMENT_DETAILS_IN_USE_BY_BANK_TRANSFER   How this customer pays a bank-transfer-only invoice, or any invoice while the merchant has payments disabled (no active Stripe or Airwallex account). Free text; line breaks are kept. Replaces the merchant's payment details on this customer's invoices. Set to null or an empty string to fall back to the merchant's: where the merchant has none, clearing it answers 400 PAYMENT_DETAILS_IN_USE_BY_BANK_TRANSFER while this customer has a bank-transfer-only subscription that is active or awaiting payment, or a bank-transfer-only contract that is a draft, scheduled or active. An invoice already issued keeps the text it was issued with. Setting or clearing it needs the `merchants:write` permission, as the merchant's own payment details do.
+  -n, --notification-settings string                                      Notification preferences for this customer. Only provided fields are updated.
+  -p, --payment-term-days paymentTermDays                                 Payment term in days ("Net X") of this customer's invoices that belong to the customer rather than to a subscription, such as contract and manual invoices, and of a subscription started for the customer without its own paymentTermDays. Set to null to fall back to the merchant's `defaultPaymentTermDays`. A subscription already started keeps the term it started with.
+      --tax-id string                                                     Business tax registration identifier. Sample values: 'GB123456789' for UK VAT, 'DE123456789' for German VAT, 'FR12345678901' for French VAT. Enables inter-company tax handling and exemption from standard tax collection. Assign null to delete the identifier.
+      --tax-rates string                                                  JSON value (one of: number | object)
+      --test-clock-id string                                              A test clock of the same merchant, not deleted, that drives this customer's contract billing. Applies to contracts only: a subscription keeps its own test clock. Refused with 400 in production. Set to null to detach the clock.
 ```
 
 ### Options inherited from parent commands

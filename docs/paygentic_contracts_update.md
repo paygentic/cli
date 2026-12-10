@@ -28,7 +28,7 @@ paygentic contracts update [flags]
       --auto-approve string                           JSON object
       --auto-charge                                   Charge the invoices with the customer's stored payment method.
       --auto-renewal off                              The term of each renewal: off, or an ISO 8601 duration of one day or more, such as `P1Y`. Changed like any other field, through the pending change.
-      --bank-transfer-only                            Pay the invoices by bank transfer only.
+      --bank-transfer-only invoicePaymentDetails      Pay the invoices by bank transfer only. Their invoices print payment details, so turning it on needs invoicePaymentDetails on the customer or the merchant: without them it answers 400 `BANK_TRANSFER_ONLY_REQUIRES_PAYMENT_DETAILS`. A contract that has it on stays editable after they are cleared.
       --based-on-updated-at updatedAt                 The updatedAt of the draft or pending change you read. It is required to edit a draft or a pending change. A different value answers 409 `CONTRACT_CHANGED`.
       --billing-anchor string                         The date the contract's billing cycles are counted from. Null: the contract start.
       --billing-starts-at string                      The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.

@@ -19,7 +19,7 @@ paygentic approvals create [flags]
 ### Options
 
 ```
-  -a, --actor-id string             Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key.
+  -a, --actor-id string             Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user.
       --body string                 Request body as JSON (alternative to individual flags). Can also be provided via stdin.
       --data-snapshot-hash string   A precomputed hash of the resource state being approved. The resource-owning domain builds this snapshot; approvals stays decoupled from any specific resource shape. [required]
   -h, --help                        help for create
