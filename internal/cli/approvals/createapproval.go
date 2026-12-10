@@ -23,7 +23,7 @@ var createApprovalCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "data-snapshot-hash", FieldPath: "DataSnapshotHash", Kind: flagutil.FlagKindString, Required: true, Description: "A precomputed hash of the resource state being approved. The resource-owning domain builds this snapshot; approvals stays decoupled from any specific resource shape. [required]"},
 	{FlagName: "kind", Shorthand: "k", FieldPath: "Kind", Kind: flagutil.FlagKindEnum, Optional: true, EnumValues: []string{"data_review", "financial_review", "push"}, Description: "Defaults to data_review. (options: data_review, financial_review, push)"},
 	{FlagName: "note", Shorthand: "n", FieldPath: "Note", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"note,omitempty"`, Description: "string value"},
-	{FlagName: "actor-id", Shorthand: "a", FieldPath: "ActorID", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional. The real user id to record as the requester. Used when the request is made via a platform-level key on behalf of a human user (e.g. from the platform Next.js frontend). When supplied and the authenticated principal is 'platform', this value overrides the derived principal as the requester. Ignored when the caller is a non-platform API key."},
+	{FlagName: "actor-id", Shorthand: "a", FieldPath: "ActorID", Kind: flagutil.FlagKindString, Optional: true, Description: "Deprecated and ignored. The requester is always the authenticated caller; a supplied value never names another user."},
 }
 
 // initCreateApprovalCmd initializes the create-approval command.

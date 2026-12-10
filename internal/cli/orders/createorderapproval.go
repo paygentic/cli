@@ -17,7 +17,7 @@ import (
 
 var createOrderApprovalCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "order-id", FieldPath: "OrderID", Kind: flagutil.FlagKindString, Required: true, Description: "[required]"},
-	{FlagName: "requester", Shorthand: "r", FieldPath: "Body.Requester", Kind: flagutil.FlagKindString, Optional: true, Description: "Optional. The maker submitting the order. Derived from the authenticated principal; only a platform key may set it explicitly."},
+	{FlagName: "requester", Shorthand: "r", FieldPath: "Body.Requester", Kind: flagutil.FlagKindString, Optional: true, Description: "Deprecated and ignored. The maker is always the authenticated caller; a supplied value never names another user."},
 	{FlagName: "note", Shorthand: "n", FieldPath: "Body.Note", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"note,omitempty"`, Description: "string value"},
 }
 
