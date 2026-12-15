@@ -33,6 +33,7 @@ paygentic contracts update [flags]
       --billing-anchor string                         The date the contract's billing cycles are counted from. Null: the contract start.
       --billing-starts-at string                      The date billing starts. Null: the contract start. A rate in force then counts its yearly uplift from the contract year of this date, because a price imported mid-term already carries the earlier uplifts.
       --body string                                   Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+      --change-reason correction                      Why a change was made. correction repairs data that was entered wrong; `migration` moves a contract from another system; `commercial` is a real change to the deal; `contractual` applies a step the original contract scheduled, such as an annual uplift. Defaults to `unspecified`. (options: commercial, correction, migration, unspecified, contractual)
       --contract-end string                           date/time value
       --contract-start string                         date/time value
       --currency string                               string value
@@ -42,6 +43,7 @@ paygentic contracts update [flags]
   -l, --lines id                                      The complete set of lines. An entry with an id keeps that line and changes the fields sent. An entry without one is a new line. A line left out is removed.
       --name string                                   string value
       --note string                                   string value
+  -p, --prompt-payment-discount percent               The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. percent must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
   -r, --renewal-of string                             Fixed at create: a value other than the contract's own is refused.
       --terminated-at string                          End the contract early on this date.
       --termination-reason string                     string value

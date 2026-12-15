@@ -41,6 +41,7 @@ paygentic contracts create [flags]
   -l, --lines string                                  The contract's lines. Every entry is a new line. [required]
       --name string                                   [required]
       --note string                                   string value
+  -p, --prompt-payment-discount percent               The prompt payment discount to offer, or null for none. Left out on a PATCH, it keeps its value. percent must be greater than 0 and less than 100, and `windowDays` at least 1, or the request is refused with a 400. No other setting is checked against it.
   -r, --renewal-of string                             Unique identifier for a contract.
   -u, --uplift-percent CONTRACT_UPLIFT_OUT_OF_RANGE   The yearly price uplift, in percent, from 0 to 10000. A contract with a higher uplift is kept as a draft with a CONTRACT_UPLIFT_OUT_OF_RANGE validation error and cannot be approved.
 ```
