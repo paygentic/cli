@@ -10,6 +10,7 @@ const (
 	InvoicePaymentLinkErrorCodeInvoiceNotLinkableStatus InvoicePaymentLinkErrorCode = "INVOICE_NOT_LINKABLE_STATUS"
 	InvoicePaymentLinkErrorCodeInvoiceNoBalance         InvoicePaymentLinkErrorCode = "INVOICE_NO_BALANCE"
 	InvoicePaymentLinkErrorCodeMerchantNoPaymentAccount InvoicePaymentLinkErrorCode = "MERCHANT_NO_PAYMENT_ACCOUNT"
+	InvoicePaymentLinkErrorCodeInvoiceBankTransferOnly  InvoicePaymentLinkErrorCode = "INVOICE_BANK_TRANSFER_ONLY"
 )
 
 func (e InvoicePaymentLinkErrorCode) ToPointer() *InvoicePaymentLinkErrorCode {
@@ -20,7 +21,7 @@ func (e InvoicePaymentLinkErrorCode) ToPointer() *InvoicePaymentLinkErrorCode {
 func (e *InvoicePaymentLinkErrorCode) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "INVOICE_NOT_LINKABLE_STATUS", "INVOICE_NO_BALANCE", "MERCHANT_NO_PAYMENT_ACCOUNT":
+		case "INVOICE_NOT_LINKABLE_STATUS", "INVOICE_NO_BALANCE", "MERCHANT_NO_PAYMENT_ACCOUNT", "INVOICE_BANK_TRANSFER_ONLY":
 			return true
 		}
 	}
