@@ -10,7 +10,7 @@ import (
 
 type CreateContractResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// The record already had this contract. Nothing was created.
+	// The idempotency key or the external record already had this contract. Nothing was created.
 	Contract *components.Contract
 }
 
